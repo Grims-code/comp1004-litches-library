@@ -1,1 +1,1 @@
-# comp1004-litches-library
+This project aims to help people learn. Magic: The Gathering with information and a quiz to test that knowledge. I have included interactive elements as well as links to third-party apps as well as the Wizards of the Coast main site.
