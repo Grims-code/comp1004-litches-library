@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Litch's Library</title>
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <a class="skipToContent" href="#home">Skip to content</a>
+
+  <header class="header">
+    <div class="container headerInner">
+      <div class="brand" aria-label="Site name">
+        <div>
+          <p class="brandTitle">Litch's Library</p>
+          <p class="brandTagline">Learn Magic: The Gathering basics</p>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a class="navLink" href="#home">Home</a>
+        <a class="navLink" href="#learn">Learn</a>
+        <a class="navLink" href="#quiz">Quiz</a>
+        <a class="navLink" href="#formats">Formats</a>
+        <a class="navLink" href="#resources">Resources</a>
+        <a class="navLink" href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    
+    <section id="home" class="section">
+      <div class="cardPadding">
+        <h1 class="hero__title">Welcome to Litch's Library</h1>
+        <p class="muted">
+          New to Magic: The Gathering? This site covers the basics — card types, turn structure,
+          combat, and more — then lets you test your knowledge with an interactive quiz.
+        </p>
+        <div class="hero__actions">
+          <a class="buttonCss" href="#learn">Start learning</a>
+          <a class="buttonCss buttonOutline" href="#quiz">Try the quiz</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="cardPadding">
+          <h2 class="cardTitle">Learn</h2>
+          <p class="muted">Four topic pages covering getting started, card types, turn structure, and combat — with clear plain-English explanations.</p>
+        </article>
+        <article class="cardPadding">
+          <h2 class="cardTitle">Quiz</h2>
+          <p class="muted">Ten questions covering what you've learnt. Get instant feedback on each answer and a final score at the end.</p>
+        </article>
+        <article class="cardPadding">
+          <h2 class="cardTitle">Formats</h2>
+          <p class="muted">Not sure which format to play? Learn the difference between Commander, Standard, Modern, and more.</p>
+        </article>
+        <article class="cardPadding cardCentred">
+          <h2 class="cardTitle">Resources</h2>
+          <p class="muted">Links to the official MTG site and trusted third-party tools for when you're ready to go further.</p>
+        </article>
+      </div>
+    </section>
+
+   
+    <section id="learn" class="section">
+      <div class="cardPadding">
+        <h2>Learn</h2>
+        <p class="muted">Select a topic from the sidebar to start reading.</p>
+
+        <div class="learnLayout">
+          <aside class="learnSidebar" aria-label="Learning topics">
+            <h3>Topics</h3>
+            <ul class="topicList" role="list">
+              <li><button class="topicButton activeTopic" data-topic="getting-started">Getting Started</button></li>
+              <li><button class="topicButton" data-topic="card-types">Card Types</button></li>
+              <li><button class="topicButton" data-topic="turn-structure">Turn Structure</button></li>
+              <li><button class="topicButton" data-topic="combat">Combat</button></li>
+            </ul>
+          </aside>
+
+          
+          <article class="learnContent" id="topic-getting-started" aria-label="Getting started content">
+            <h3>Getting Started</h3>
+            <p>Magic: The Gathering (MTG) is a collectible card game where two or more players battle using decks of cards. Each player starts with 20 life points. The goal is to reduce your opponent's life total to zero before they do the same to you.</p>
+            <p>Every game takes place across several <strong>zones</strong>. Understanding where cards live is the first step to understanding how the game works.</p>
+
+            <div class="zonesDiagram" aria-label="Diagram showing the zones of a Magic game">
+              <div class="zonesSide zonesSideOpponent">
+                <p class="zonesSideLabel">Opponent</p>
+                <div class="zonesRow">
+                  <div class="zoneBox">
+                    <p class="zoneName">Library</p>
+                    <p class="zoneSub">(deck)</p>
+                  </div>
+                  <div class="zoneBox">
+                    <p class="zoneName">Hand</p>
+                    <p class="zoneSub">(hidden)</p>
+                  </div>
+                  <div class="zoneBox zoneBoxBattlefield">
+                    <p class="zoneName">Battlefield (shared)</p>
+                  </div>
+                  <div class="zoneBox">
+                    <p class="zoneName">Graveyard</p>
+                    <p class="zoneSub">(discard)</p>
+                  </div>
+                </div>
+              </div>
+              <p class="zonesDivider">— battlefield is shared —</p>
+              <div class="zonesSide zonesSideYou">
+                <p class="zonesSideLabel">You</p>
+                <div class="zonesRow">
+                  <div class="zoneBox">
+                    <p class="zoneName">Library</p>
+                    <p class="zoneSub">(your deck)</p>
+                  </div>
+                  <div class="zoneBox">
+                    <p class="zoneName">Hand</p>
+                    <p class="zoneSub">(7 cards)</p>
+                  </div>
+                  <div class="zoneBox zoneBoxBattlefield">
+                    <p class="zoneName">Your permanents</p>
+                    <p class="zoneSub">lands, creatures, etc.</p>
+                  </div>
+                  <div class="zoneBox">
+                    <p class="zoneName">Graveyard</p>
+                    <p class="zoneSub">(discard pile)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="diagramCaption">The layout of a standard two-player MTG game. Each player has their own library, hand, and graveyard. The battlefield is shared.</p>
+
+            <h4>The five zones explained</h4>
+            <ul>
+              <li><strong>Library</strong> — your shuffled deck, placed face down. You draw from the top each turn. If you run out of cards and need to draw, you lose.</li>
+              <li><strong>Hand</strong> — the cards you are holding. Your opponent cannot see these. You start the game with 7. If you have more than 7 at the end of your turn, you must discard down to 7.</li>
+              <li><strong>Battlefield</strong> — the shared play area where permanent cards (lands, creatures, enchantments, artifacts, planeswalkers) live after being played.</li>
+              <li><strong>Graveyard</strong> — your personal discard pile, placed face up beside your library. Cards go here when destroyed, countered, or sacrificed.</li>
+              <li><strong>Exile</strong> — a separate zone for cards that have been removed from the game entirely. Unlike the graveyard, exiled cards usually cannot be retrieved.</li>
+            </ul>
+
+            <h4>Winning the game</h4>
+            <p>The most common way to win is to reduce your opponent's life total from 20 to 0 using your creatures and spells. There are a few other ways to win too — such as making your opponent draw from an empty library — but for beginners, dealing damage is the main goal.</p>
+
+            <div class="contentActions">
+              <button class="buttonCss" data-topic="card-types">Next: Card Types →</button>
+            </div>
+          </article>
+
+        
+          <article class="learnContent hidden" id="topic-card-types" aria-label="Card types content">
+            <h3>Card Types</h3>
+            <p>Every card in MTG has a type printed on it just below the artwork. The type tells you when you can play it, where it goes, and what it does. Here are real examples of each type.</p>
+
+            <h4>Land</h4>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="landGridSection">
+                <p class="landGalleryLabel">Basic lands</p>
+                <div class="landGrid landGridBasic">
+              <div class="landGridCard">
+                <img src="images/plains.jpg" alt="Plains" class="cardResizer">
+                <p class="landGridLabel">Plains</p>
+              </div>
+              <div class="landGridCard">
+                <img src="images/island.jpg" alt="Island" class="cardResizer">
+                <p class="landGridLabel">Island</p>
+              </div>
+              <div class="landGridCard">
+                <img src="images/swamp.jpg" alt="Swamp" class="cardResizer">
+                <p class="landGridLabel">Swamp</p>
+              </div>
+              <div class="landGridCard">
+                <img src="images/mountain.jpg" alt="Mountain" class="cardResizer">
+                <p class="landGridLabel">Mountain</p>
+              </div>
+              <div class="landGridCard">
+                <img src="images/forest.jpg" alt="Forest" class="cardResizer">
+                <p class="landGridLabel">Forest</p>
+              </div>
+                </div>
+              </div>
+              <div class="landGridSection">
+                <p class="landGalleryLabel">Non basic lands</p>
+                <div class="landGrid landGridNonbasic">
+              <div class="landGridCard">
+                <img src="images/adarkar-wastes.jpg" alt="Adarkar Wastes" class="cardResizer">
+                <p class="landGridLabel">Adarkar Wastes</p>
+              </div>
+              <div class="landGridCard">
+                <img src="images/brushland.jpg" alt="Brushland" class="cardResizer">
+                <p class="landGridLabel">Brushland</p>
+              </div>
+              <div class="landGridCard">
+                <img src="images/karplusan-forest.jpg" alt="Karplusan Forest" class="cardResizer">
+                <p class="landGridLabel">Karplusan Forest</p>
+              </div>
+                </div>
+              </div>
+              <div class="cardGridText" style="padding: 14px 18px;">
+                <p>Lands are your mana source tap (turn them sideways) them to generate the coloured mana you need to cast spells. Each basic land produces one mana of its colour. You may play <strong>one land per turn</strong> from your hand.</p>
+                <p>There are five basic land types, one for each colour of Magic: Plains (white), Island (blue), Swamp (black), Mountain (red), and Forest (green).</p>
+                <p>Non-basic lands can produce multiple colours or have special abilities, but usually come with a small drawback such as dealing 1 damage to you.</p>
+                <p class="cardNote">Lands are permanents — they stay on the battlefield until destroyed.</p>
+              </div>
+            </div>
+
+            <h4>Creature</h4>
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/colossal-dreadmaw.jpg" alt="Colossal Dreadmaw 6/6" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Creatures fight for you on the battlefield. They attack your opponents and block incoming attacks. Every creature has two key numbers in the bottom-right corner:</p>
+                <ul>
+                  <li><strong>Power</strong> (left number) — how much damage it deals when it attacks or blocks.</li>
+                  <li><strong>Toughness</strong> (right number) — how much damage it can take before being destroyed.</li>
+                </ul>
+                <p>Colossal Dreadmaw is a 6/6 — it hits hard and is tough to kill. It also has <strong>Trample</strong>, meaning excess damage carries through to the opponent even if blocked.</p>
+                <p class="cardNote">Creatures are permanents — they stay on the battlefield after being played.</p>
+              </div>
+            </div>
+
+            <h4>Instant</h4>
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/lightning-bolt-instant.jpg" alt="Lightning Bolt — Instant" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Instants are spells you can cast <strong>at any time</strong> — during your turn, your opponent's turn, or even in response to another spell. This flexibility is what makes them powerful.</p>
+                <p>Lightning Bolt costs just one red mana and deals 3 damage to any target — a creature, planeswalker, or player. It is one of the most famous cards in all of Magic.</p>
+                <p class="cardNote">Instants go to the graveyard immediately after use — they do not stay on the battlefield.</p>
+              </div>
+            </div>
+
+            <h4>Sorcery</h4>
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/ponder-sorcery.jpg" alt="Ponder — Sorcery" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Sorceries work like instants but with a key restriction — you can only cast them <strong>during your own main phase</strong> when nothing else is happening. In return, sorceries are often more powerful than instants.</p>
+                <p>Ponder lets you look at the top three cards of your library and put them back in any order, then draw a card. It is a classic example of card selection — helping you find what you need.</p>
+                <p class="cardNote">Like instants, sorceries go to the graveyard after use.</p>
+              </div>
+            </div>
+
+            <h4>Enchantment</h4>
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/rhystic-study-enchantment.jpg" alt="Rhystic Study — Enchantment" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Enchantments provide <strong>ongoing magical effects</strong> that persist on the battlefield. Unlike instants and sorceries, enchantments stay in play and continue to affect the game every turn.</p>
+                <p>Rhystic Study is a famous Commander staple — whenever an opponent casts a spell, you may draw a card unless they pay an extra mana. Over a long game this generates enormous card advantage.</p>
+                <p class="cardNote">Enchantments are permanents — they remain on the battlefield until destroyed.</p>
+              </div>
+            </div>
+
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/rancor-enchantment-aura.jpg" alt="Rancor — Enchantment Aura" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Rancor is an <strong>Enchantment — Aura</strong>, a subtype that attaches to a creature on the battlefield. Auras give the enchanted creature extra abilities — in Rancor's case, +2/+0 and Trample.</p>
+                <p>What makes Rancor unique is its second ability: whenever it would go to the graveyard from the battlefield, it returns to its owner's hand instead, making it very difficult to permanently get rid of.</p>
+                <p class="cardNote">Auras are a type of enchantment that target a permanent when cast, and remain attached to that permanent on the battlefield.</p>
+              </div>
+            </div>
+            <h4>Artifact</h4>
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/sol-ring-artifact.jpg" alt="Sol Ring — Artifact" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Artifacts represent magical items and equipment. Most are <strong>colourless</strong> — meaning any deck can use them regardless of colour. They stay on the battlefield as permanents.</p>
+                <p>Sol Ring costs just 1 mana but taps to produce 2 colourless mana. This makes it one of the most powerful mana-accelerating cards ever printed and a staple in Commander decks.</p>
+                <p class="cardNote">Artifacts are permanents. Some artifacts are also creatures (called artifact creatures) and follow creature rules as well.</p>
+              </div>
+            </div>
+
+            <div class="cardGrid">
+              <div class="cardGridSingle">
+                <img src="images/commander-s-plate-artifact-equipment.jpg" alt="Commander's Plate — Artifact Equipment" class="cardResizer">
+              </div>
+              <div class="cardGridText">
+                <p>Commander's Plate is an <strong>Artifact — Equipment</strong>, a subtype of artifact that attaches to a creature you control. Once equipped, it grants the creature +3/+3 and protection from colours outside your Commander's colour identity.</p>
+                <p>Equipment uses the <strong>Equip</strong> ability to attach to a creature — pay the equip cost as a sorcery, and the item moves to that creature. Unlike Auras, Equipment stays on the battlefield when the creature it's attached to dies.</p>
+                <p class="cardNote">Equipment is a permanent — it stays on the battlefield unattached if its creature leaves, and can be re-equipped to another creature.</p>
+              </div>
+            </div>
+            <h4>Planeswalker</h4>
+            <div class="cardGridAnnotated">
+              <div class="cardGridannotatedWrap">
+                <img src="images/vraska-the-unseen-planeswalker.jpg" alt="Vraska the Unseen — Planeswalker" class="cardResizer">
+
+              </div>
+              <div class="cardGridText">
+                <p>Planeswalkers are powerful allies that enter with <strong>loyalty counters</strong> (the number in the bottom-right shield). Each turn you can use one of their abilities — either spending or gaining loyalty counters.</p>
+                <ul>
+                  <li><strong>+abilities</strong> add loyalty counters, making the planeswalker harder to kill.</li>
+                  <li><strong>−abilities</strong> spend loyalty counters for powerful effects.</li>
+                  <li><strong>Ultimate abilities</strong> (large minus) are game-winning but take time to reach.</li>
+                </ul>
+                <p>Opponents can attack your planeswalkers directly with creatures. If loyalty reaches 0, the planeswalker is destroyed.</p>
+              </div>
+            </div>
+
+            <div class="contentActions">
+              <button class="buttonCss buttonOutline" data-topic="getting-started">← Getting Started</button>
+              <button class="buttonCss" data-topic="turn-structure">Next: Turn Structure →</button>
+            </div>
+          </article>
+
+    
+          <article class="learnContent hidden" id="topic-turn-structure" aria-label="Turn structure content">
+            <h3>Turn Structure</h3>
+            <p>Every turn in MTG follows the same five phases, in the same order, every time. Once you know this sequence, you'll know when you're allowed to play each type of card.</p>
+
+            <div class="phaseRow" aria-label="Turn structure phase diagram">
+              <div class="phaseBox phaseBoxGreen">
+                <p class="phaseTitle">1. Beginning</p>
+                <p>Untap all your cards</p>
+                <p>Draw a card</p>
+              </div>
+              <span class="phaseArrow">→</span>
+              <div class="phaseBox phaseBoxBlue">
+                <p class="phaseTitle">2. Main Phase</p>
+                <p>Play a land</p>
+                <p>Cast spells</p>
+                <p class="phaseSub">(first main)</p>
+              </div>
+              <span class="phaseArrow">→</span>
+              <div class="phaseBox phaseBoxRed">
+                <p class="phaseTitle">3. Combat</p>
+                <p>Attack with creatures</p>
+                <p>Damage dealt</p>
+              </div>
+              <span class="phaseArrow">→</span>
+              <div class="phaseBox phaseBoxBlue">
+                <p class="phaseTitle">4. Main Phase</p>
+                <p>Cast more spells</p>
+                <p class="phaseSub">(second main)</p>
+              </div>
+              <span class="phaseArrow">→</span>
+              <div class="phaseBox phaseBoxPurple">
+                <p class="phaseTitle">5. End Step</p>
+                <p>Discard to 7</p>
+                <p>End triggers</p>
+                <p>Opponent's turn</p>
+              </div>
+            </div>
+            <p class="diagramCaption">The five phases of every MTG turn, in order. Your opponent then takes their turn following the same sequence.</p>
+
+            <h4>Phase by phase breakdown</h4>
+            <ul>
+              <li><strong>Beginning Phase</strong> — this has three steps: first you <em>untap</em> all your tapped cards so they are ready to use again; then <em>upkeep</em> triggers any effects that happen at the start of your turn; finally you <em>draw</em> one card from your library.</li>
+              <li><strong>First Main Phase</strong> — you may play one land from your hand onto the battlefield. You can also cast any spells you have mana for — creatures, sorceries, enchantments, artifacts, and planeswalkers. This is your main window for building your board.</li>
+              <li><strong>Combat Phase</strong> — you choose which of your untapped creatures to attack with, then your opponent chooses which of their untapped creatures to block with. Damage is then dealt simultaneously.</li>
+              <li><strong>Second Main Phase</strong> — another window to cast spells. Useful for playing things you didn't want to tap out before attacking, or reacting to what happened in combat.</li>
+              <li><strong>End Step</strong> — if you have more than 7 cards in hand, discard down to 7. Any effects that say "at the beginning of the end step" trigger here. Then it becomes your opponent's turn.</li>
+            </ul>
+
+            <h4>When can I play an Instant?</h4>
+            <p>Instants are special — they can be played at <strong>almost any point</strong> during the turn, including during your opponent's turn or in response to their spells. This makes them very powerful for reacting to what your opponent does.</p>
+
+            <div class="contentActions">
+              <button class="buttonCss buttonOutline" data-topic="cardTypes">← Card Types</button>
+              <button class="buttonCss" data-topic="combat">Next: Combat →</button>
+            </div>
+          </article>
+
+          <article class="learnContent hidden" id="topic-combat" aria-label="Combat content">
+            <h3>Combat</h3>
+            <p>Combat is where most of the damage gets dealt. It happens once per turn during the Combat Phase and follows three steps in order.</p>
+
+            <div class="combatSteps" aria-label="Combat sequence diagram">
+              <div class="combatStep combatStepBlue">
+                <p class="phaseTitle">Step 1 — Declare Attackers (your choice)</p>
+                <p>Tap any untapped creatures you want to attack with. Tapped creatures cannot block.</p>
+              </div>
+              <div class="combatStepArrow">↓</div>
+              <div class="combatStep combatStepRed">
+                <p class="phaseTitle">Step 2 — Declare Blockers (opponent's choice)</p>
+                <p>Your opponent assigns their untapped creatures to block yours. Multiple creatures can block one attacker.</p>
+              </div>
+              <div class="combatStepArrow">↓</div>
+              <div class="combatStep combatStepYellow">
+                <p class="phaseTitle">Step 3 — Combat Damage</p>
+                <p>Each creature deals damage equal to its Power. If toughness reaches 0, it is destroyed and goes to the graveyard.</p>
+              </div>
+              <div class="combatStepArrow">↓</div>
+              <div class="combatStep combatStepNeutral">
+                <p>Damage is dealt simultaneously — both creatures deal damage at the same time.</p>
+                <p>A creature is destroyed when the damage it receives equals or exceeds its toughness.</p>
+                <p>Destroyed creatures go to the graveyard immediately after damage is dealt.</p>
+              </div>
+            </div>
+            <p class="diagramCaption">The three steps of the Combat Phase in order. Instants can be cast between each step.</p>
+
+            <h4>Worked example: Colossal Dreadmaw attacks, Inkwell Leviathan blocks</h4>
+
+            <div class="combatExample">
+              <div class="combatCard">
+                <div class="combatCardLabel attackerLabel">Attacker (yours)</div>
+                <div class="cardGridannotatedWrap" style="width:100%">
+                  <img src="images/colossal-dreadmaw.jpg" alt="Colossal Dreadmaw 6/6" class="cardResizer">
+
+                </div>
+              </div>
+
+              <div class="combatVS">
+                <span>VS</span>
+                <div class="combatArrow">&#x2194;</div>
+              </div>
+
+              <div class="combatCard">
+                <div class="combatCardLabel blockerLabel">Blocker (opponent's)</div>
+                <div class="cardGridannotatedWrap" style="width:100%">
+                  <img src="images/inkwell-leviathan.jpg" alt="Inkwell Leviathan 7/11" class="cardResizer">
+
+                </div>
+              </div>
+            </div>
+
+            <div class="combatResult">
+              <div class="combatResultRow">
+                <span class="resultLabel">Dreadmaw deals</span>
+                <span class="resultVal">6 damage to Leviathan</span>
+                <span class="resultOutcome outcomeSurvive">Leviathan survives (toughness 11, took 6)</span>
+              </div>
+              <div class="combatResultRow">
+                <span class="resultLabel">Leviathan deals</span>
+                <span class="resultVal">7 damage to Dreadmaw</span>
+                <span class="resultOutcome outcomeDies">Dreadmaw is destroyed (toughness 6, took 7)</span>
+              </div>
+              <p class="cardNote" style="margin-top:12px">The Dreadmaw had Trample — but because it was blocked and didn't survive, no damage carries through to the opponent this time.</p>
+            </div>
+
+            <h4>Key combat rules to remember</h4>
+            <ul>
+              <li><strong>Tapped creatures cannot attack or block.</strong> Attacking taps your creature, leaving it defenceless until your next untap step.</li>
+              <li><strong>Summoning sickness</strong> — a creature that entered the battlefield this turn cannot attack. It must wait until your next turn. It can still block immediately.</li>
+              <li><strong>Unblocked attackers</strong> deal their damage directly to the opponent's life total, not to creatures.</li>
+              <li><strong>Trample</strong> — if a creature with trample is blocked, excess damage beyond what is needed to destroy the blocker carries through to the opponent.</li>
+              <li><strong>First Strike</strong> — creatures with first strike deal their damage before normal creatures, potentially destroying blockers before they can strike back.</li>
+            </ul>
+
+            <div class="contentActions">
+              <button class="buttonCss buttonOutline" data-topic="turn-structure">← Turn Structure</button>
+              <a class="buttonCss" href="#quiz">Test yourself: Quiz →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section id="quiz" class="section">
+      <div class="cardPadding">
+        <div class="quiz-header">
+          <h2 style="margin:0">Quiz</h2>
+          <span class="quizFormatBadge" id="quiz-format-badge">General</span>
+        </div>
+        <p class="muted">Questions change based on the format selected in the Formats section. Get instant feedback after each answer.</p>
+
+     
+        <div id="quiz-active">
+          <p class="questionBox" id="quiz-progress">Question 1 of 10</p>
+
+          <fieldset class="quizQ-A" id="quiz-fieldset">
+            <legend class="quizQuestion" id="quiz-question-text">Loading question…</legend>
+            <div id="quiz-options"></div>
+          </fieldset>
+
+          <p id="quizFeedback" class="quizFeedback hidden" aria-live="polite"></p>
+
+          <div class="contentActions">
+            <button class="buttonCss" id="quiz-next-btn" disabled>Next question →</button>
+          </div>
+        </div>
+
+       
+        <div id="quiz-results" class="hidden">
+          <h3 id="results-heading">Quiz complete!</h3>
+          <p id="results-score" class="resultsScore"></p>
+          <p id="results-message" class="muted"></p>
+          <div class="contentActions">
+            <button class="buttonCss" id="quiz-restart-btn">Try again</button>
+            <a class="buttonCss buttonOutline" href="#formats">Try a different format</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="quiz-confirm-warningPopup" class="confirmButtonQuizzBlur hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="confirmBox">
+          <h3 id="confirm-title">Switch format?</h3>
+          <p class="muted">You are in the middle of a quiz. If you switch format now your progress will be lost.</p>
+          <div class="contentActions" style="justify-content:flex-end">
+            <button class="buttonCss buttonOutline" id="confirm-cancel">Keep going</button>
+            <button class="buttonCss" id="confirm-switch">Yes, switch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ 
+    <section id="formats" class="section">
+      <div class="cardPadding">
+        <h2>Formats</h2>
+        <p class="muted">MTG has several different ways to play. Each format has its own rules about which cards are legal, how big your deck needs to be, and how many players can join. Click a format below to learn more.</p>
+
+        <div class="formatsGrid">
+          <button class="formatButton activeFormat" data-format="commander"><span class="formatName">Commander</span><span class="formatTag">Multiplayer</span></button>
+          <button class="formatButton" data-format="standard"><span class="formatName">Standard</span><span class="formatTag">Rotating</span></button>
+          <button class="formatButton" data-format="modern"><span class="formatName">Modern</span><span class="formatTag">Non-rotating</span></button>
+          <button class="formatButton" data-format="pioneer"><span class="formatName">Pioneer</span><span class="formatTag">Non-rotating</span></button>
+          <button class="formatButton" data-format="draft"><span class="formatName">Draft</span><span class="formatTag">Limited</span></button>
+          <button class="formatButton" data-format="pauper"><span class="formatName">Pauper</span><span class="formatTag">Budget</span></button>
+        </div>
+
+  
+        <div class="formatDetail" id="format-commander">
+          <div class="formatDetail-header"><div><h3 class="formatDetailTitle">Commander (EDH)</h3><span class="formatTag">Multiplayer &middot; 100-card deck &middot; 4 players</span></div></div>
+          <p>Commander is the most popular casual format and a great starting point for new players who want to play with friends. Games are played with four players, each with a 100-card deck built around a legendary creature called their <strong>Commander</strong>.</p>
+          <p>Your Commander sits in the Command Zone and can be cast from there at any time. If it would be destroyed or exiled, you can return it to the Command Zone instead &mdash; though it costs 2 extra mana each time it has been sent back.</p>
+          <ul>
+            <li><strong>Deck size:</strong> Exactly 100 cards (including your Commander)</li>
+            <li><strong>Singleton:</strong> Only one copy of each card allowed (except basic lands)</li>
+            <li><strong>Colour identity:</strong> Every card must match your Commander&rsquo;s colours</li>
+            <li><strong>Starting life:</strong> 40 life points</li>
+            <li><strong>Commander damage:</strong> 21 combat damage from one Commander = that player loses</li>
+          </ul>
+          <p class="formatTip"><strong>Best for:</strong> Groups of friends who want long, social games with big flashy plays. The most room for creativity of any format.</p>
+        </div>
+
+     
+        <div class="formatDetail hidden" id="format-standard">
+          <div class="formatDetail-header"><div><h3 class="formatDetailTitle">Standard</h3><span class="formatTag">Rotating &middot; 60-card deck &middot; 2 players</span></div></div>
+          <p>Standard only allows cards from the most recently released sets &mdash; roughly the last two to three years. Older sets rotate out every year, which keeps the game fresh and stops any one strategy dominating forever.</p>
+          <p>Because the card pool is smaller and changes regularly, Standard is easier to follow than older formats, though it does mean your deck can become illegal once cards rotate out.</p>
+          <ul>
+            <li><strong>Deck size:</strong> Minimum 60 cards + 15-card sideboard</li>
+            <li><strong>Card copies:</strong> Up to 4 of any card (except basic lands)</li>
+            <li><strong>Legal sets:</strong> Roughly the last 2&ndash;3 years of releases</li>
+            <li><strong>Starting life:</strong> 20 life points</li>
+          </ul>
+          <p class="formatTip"><strong>Best for:</strong> Players who want to compete seriously and are happy to update their deck as new sets release.</p>
+        </div>
+
+
+        <div class="formatDetail hidden" id="format-modern">
+          <div class="formatDetail-header"><div><h3 class="formatDetailTitle">Modern</h3><span class="formatTag">Non-rotating &middot; 60-card deck &middot; 2 players</span></div></div>
+          <p>Modern includes all cards printed since Eighth Edition (2003) and never rotates, giving it a huge card pool. Games tend to be fast &mdash; many decks can win by turns 3&ndash;4. It rewards deep format knowledge and precise deck construction.</p>
+          <ul>
+            <li><strong>Deck size:</strong> Minimum 60 cards + 15-card sideboard</li>
+            <li><strong>Card copies:</strong> Up to 4 of any card (except basic lands)</li>
+            <li><strong>Legal sets:</strong> Eighth Edition (2003) onwards &mdash; never rotates</li>
+            <li><strong>Starting life:</strong> 20 life points</li>
+          </ul>
+          <p class="formatTip"><strong>Best for:</strong> Experienced players who want a fast, competitive format with a huge card pool and no rotation.</p>
+        </div>
+
+   
+        <div class="formatDetail hidden" id="format-pioneer">
+          <div class="formatDetail-header"><div><h3 class="formatDetailTitle">Pioneer</h3><span class="formatTag">Non-rotating &middot; 60-card deck &middot; 2 players</span></div></div>
+          <p>Pioneer sits between Standard and Modern. It uses cards from Return to Ravnica (2012) onwards &mdash; newer than Modern but older than Standard. It was created in 2019 as a more accessible non-rotating alternative, and is generally slower and cheaper to build for than Modern.</p>
+          <ul>
+            <li><strong>Deck size:</strong> Minimum 60 cards + 15-card sideboard</li>
+            <li><strong>Card copies:</strong> Up to 4 of any card (except basic lands)</li>
+            <li><strong>Legal sets:</strong> Return to Ravnica (2012) onwards &mdash; never rotates</li>
+            <li><strong>Starting life:</strong> 20 life points</li>
+          </ul>
+          <p class="formatTip"><strong>Best for:</strong> Players who want a non-rotating format that is less expensive and slightly slower than Modern.</p>
+        </div>
+
+       
+        <div class="formatDetail hidden" id="format-draft">
+          <div class="formatDetail-header"><div><h3 class="formatDetailTitle">Booster Draft</h3><span class="formatTag">Limited &middot; Built on the spot &middot; 2&ndash;8 players</span></div></div>
+          <p>Draft is a Limited format &mdash; you build your deck on the spot from booster packs rather than bringing one from home. Each player opens a pack of 15 cards, picks one, then passes the rest to the next player. This repeats with three packs total. You then build a 40-card deck from the cards you picked.</p>
+          <p>Draft is one of the most skill-testing formats in MTG because you have to evaluate cards quickly, read what others are picking, and assemble a working deck under pressure.</p>
+          <ul>
+            <li><strong>Deck size:</strong> Minimum 40 cards</li>
+            <li><strong>Setup:</strong> Each player opens 3 booster packs and drafts from them</li>
+            <li><strong>Players:</strong> Usually 8 players in a pod</li>
+            <li><strong>Starting life:</strong> 20 life points</li>
+          </ul>
+          <p class="formatTip"><strong>Best for:</strong> Players who enjoy a level playing field and building a new deck every time. Great for game nights at your local game store.</p>
+        </div>
+
+        
+        <div class="formatDetail hidden" id="format-pauper">
+          <div class="formatDetail-header"><div><h3 class="formatDetailTitle">Pauper</h3><span class="formatTag">Budget &middot; 60-card deck &middot; 2 players</span></div></div>
+          <p>Pauper only allows <strong>common rarity</strong> cards, making it one of the most affordable ways to play competitive MTG. Despite the restriction, the format has a surprisingly deep range of strategies drawn from the entire history of Magic.</p>
+          <ul>
+            <li><strong>Deck size:</strong> Minimum 60 cards + 15-card sideboard</li>
+            <li><strong>Card copies:</strong> Up to 4 of any card (except basic lands)</li>
+            <li><strong>Legal cards:</strong> Any card ever printed at common rarity</li>
+            <li><strong>Starting life:</strong> 20 life points</li>
+          </ul>
+          <p class="formatTip"><strong>Best for:</strong> Budget-conscious players who want to compete without spending a lot. A full competitive Pauper deck can cost under &pound;20.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="resources" class="section">
+      <div class="cardPadding">
+        <h2>Resources</h2>
+        <p class="muted">Official and trusted third-party links for going deeper.</p>
+        <ul class="linkList">
+          <li><a href="https://magic.wizards.com/" target="_blank" rel="noopener">Official MTG site — Wizards of the Coast</a></li>
+          <li><a href="https://magic.wizards.com/en/intro" target="_blank" rel="noopener">Official beginner's guide</a></li>
+          <li><a href="https://moxfield.com/" target="_blank" rel="noopener">Moxfield — deck builder and collection tracker</a></li>
+          <li><a href="https://edhrec.com/" target="_blank" rel="noopener">EDHREC — Commander format recommendations</a></li>
+          <li><a href="https://tappedout.net/" target="_blank" rel="noopener">TappedOut — community deck builder</a></li>
+          <li><a href="https://scryfall.com/" target="_blank" rel="noopener">Scryfall — card search and rulings database</a></li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section id="about" class="section">
+      <div class="cardPadding">
+        <h2>About</h2>
+        <p>Litch's Library is a student project built as part of COMP1004 at the University of Plymouth. The goal is to make Magic: The Gathering more approachable for new players by presenting the core rules in a clear, structured format.</p>
+        <p class="muted">This site is an educational fan project and is not affiliated with, endorsed by, or connected to Wizards of the Coast or Hasbro. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="header">
+    <div class="container footerInner">
+      <p class="muted">
+         <span id="year"></span> Litch's Library • Educational fan project • Not affiliated with Wizards of the Coast
+      </p>
+      <a class="muted" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+
+    var navLinks = document.querySelectorAll(".navLink");
+    var sections = document.querySelectorAll(".section");
+
+    function CurrentNav() {
+      var scrollPos = window.scrollY + 120;
+      var currentId = "";
+
+      // checks each section to see if we have gone past it
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].offsetTop <= scrollPos) {
+          currentId = sections[i].id;
+        }
+      }
+
+      // clear all active highlights first the adds the right one
+      for (var j = 0; j < navLinks.length; j++) {
+        navLinks[j].classList.remove("navLinkActive");
+        if (navLinks[j].getAttribute("href") === "#" + currentId) {
+          navLinks[j].classList.add("navLinkActive");
+        }
+      }
+    }
+
+   
+    window.addEventListener("scroll", CurrentNav);
+    CurrentNav();
+
+    
+    var topicBtns = document.querySelectorAll(".topicButton");
+    var topicPanels = document.querySelectorAll(".learnContent");
+
+    function switchTopic(topicId) {
+      
+      for (var i = 0; i < topicPanels.length; i++) {
+        topicPanels[i].classList.add("hidden");
+      }
+
+      
+      var target = document.getElementById("topic-" + topicId);
+      if (target) {
+        target.classList.remove("hidden");
+      }
+
+      
+      for (var i = 0; i < topicBtns.length; i++) {
+        topicBtns[i].classList.remove("activeTopic");
+      }
+      var clickedBtn = document.querySelector(".topicButton[data-topic='" + topicId + "']");
+      if (clickedBtn) {
+        clickedBtn.classList.add("activeTopic");
+      }
+    }
+
+    // attach click listeners to sidebar buttons
+    for (var i = 0; i < topicBtns.length; i++) {
+      topicBtns[i].addEventListener("click", function() {
+        switchTopic(this.dataset.topic);
+      });
+    }
+
+    // also attach to the next/prev buttons inside each topic panel
+    var navBtns = document.querySelectorAll(".learnContent .buttonCss[data-topic]");
+    for (var i = 0; i < navBtns.length; i++) {
+      navBtns[i].addEventListener("click", function(e) {
+        e.preventDefault();
+        switchTopic(this.dataset.topic);
+        document.getElementById("learn").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+ 
+    // simple lookup so I can get the display name from the format key
+    const FORMAT_META = {
+      general: { label: "General" },
+      commander: { label: "Commander" },
+      standard: { label: "Standard" },
+      modern: { label: "Modern" },
+      pioneer: { label: "Pioneer" },
+      draft: { label: "Draft" },
+      pauper: { label: "Pauper" },
+    };
+
+    const ALL_QUESTIONS = {
+      general: [
+        { text: "How many life points does each player start with?", options: ["10","15","20","30"], correct: 2, explanation: "Each player starts with 20 life points. Reducing your opponent to 0 is the most common way to win." },
+        { text: "How many cards does each player draw at the start of the game?", options: ["5","6","7","8"], correct: 2, explanation: "Players draw an opening hand of 7 cards. You can mulligan if you dislike your hand." },
+        { text: "What does a Land card primarily do?", options: ["Deal damage","Produce mana","Draw cards","Counter spells"], correct: 1, explanation: "Lands tap to produce mana — the resource used to cast all other cards. You may play one land per turn." },
+        { text: "Which card type can be cast at any time, including your opponent\'s turn?", options: ["Sorcery","Creature","Instant","Enchantment"], correct: 2, explanation: "Instants have no timing restriction. Sorceries can only be cast during your own main phase." },
+        { text: "What do the two numbers on a Creature card (e.g. 2/3) represent?", options: ["Mana cost and life gain","Speed and defence","Power and toughness","Attack and loyalty"], correct: 2, explanation: "Power is how much damage the creature deals; toughness is how much damage it can take before dying." },
+        { text: "During which step do you untap all your permanents?", options: ["Upkeep","Draw","Untap","End step"], correct: 2, explanation: "The Untap step is the very first part of your turn. Tapped permanents reset so they can be used again." },
+        { text: "How many lands can you normally play per turn?", options: ["As many as you like","One","Two","Three"], correct: 1, explanation: "The basic rule is one land per turn. Some cards grant additional land drops." },
+        { text: "What happens to a creature whose toughness is reduced to 0 or less?", options: ["It is exiled","It returns to hand","It is destroyed","Nothing happens"], correct: 2, explanation: "A creature with 0 or less toughness is destroyed as a state-based action and goes to the graveyard." },
+        { text: "What does tapping a card mean?", options: ["Removing it permanently","Turning it sideways to show it has been used","Shuffling it back","Giving it to your opponent"], correct: 1, explanation: "Tapping rotates the card sideways to show it has been used this turn." },
+        { text: "Which card type has loyalty counters and multiple abilities?", options: ["Enchantment","Artifact","Sorcery","Planeswalker"], correct: 3, explanation: "Planeswalkers have loyalty counters, multiple abilities, and can be attacked directly." },
+      ],
+      commander: [
+        { text: "How many life points does each player start with in Commander?", options: ["20","30","40","50"], correct: 2, explanation: "Commander games start at 40 life — double the standard amount — because games are designed to go longer." },
+        { text: "How many cards are in a Commander deck?", options: ["60","80","100","120"], correct: 2, explanation: "Commander decks are exactly 100 cards, including the Commander itself." },
+        { text: "What is the singleton rule in Commander?", options: ["You must have exactly one creature","Only one copy of each non-basic-land card allowed","You can only have one land type","Your Commander can only attack once"], correct: 1, explanation: "Singleton means only one copy of each card, except basic lands. This forces creative deck building." },
+        { text: "What is a Commander\'s colour identity?", options: ["The colour of the card\'s border","The colours in the mana cost and rules text","The colours of cards in your hand","The colour of mana you produce"], correct: 1, explanation: "Colour identity includes all coloured mana symbols in the Commander\'s cost and rules text. Every card in the deck must match this identity." },
+        { text: "How much combat damage from a single Commander causes a player to lose?", options: ["10","15","21","30"], correct: 2, explanation: "Commander damage is tracked separately. If one Commander deals 21 total combat damage to a player, that player loses, regardless of life total." },
+        { text: "Where does your Commander start the game?", options: ["In your hand","In your library","In the Command Zone","On the battlefield"], correct: 2, explanation: "The Command Zone is a special zone outside the game where your Commander waits and can be cast from at any time." },
+        { text: "What happens to your Commander\'s mana cost each time it is returned to the Command Zone?", options: ["It stays the same","It decreases by 1","It increases by 2 colourless mana","It doubles"], correct: 2, explanation: "The Commander tax adds 2 colourless mana to the cost each time it has been returned to the Command Zone." },
+        { text: "What creature type must your Commander be?", options: ["Any creature type","Dragon","Legendary","Mythic"], correct: 2, explanation: "Your Commander must be a Legendary creature — though some non-legendary cards have text saying they can be your Commander." },
+        { text: "How many players typically play in a Commander game?", options: ["2","3","4","6"], correct: 2, explanation: "Commander is designed for four players, though it can be played with 3." },
+        { text: "In Commander, what happens if a player takes 10 poison counters?", options: ["They lose 10 life","They skip their next turn","They lose the game","Nothing — poison doesn\'t apply"], correct: 2, explanation: "The poison counter rule applies in Commander just as in regular Magic — 10 poison counters means you lose the game." },
+      ],
+      standard: [
+        { text: "What defines which cards are legal in Standard?", options: ["Only cards printed before 2010","Cards from the most recent sets","Any card ever printed","Cards costing under 3 mana"], correct: 1, explanation: "Standard only allows cards from the most recently released sets, typically the last two to three years." },
+        { text: "What is rotation in Standard?", options: ["Swapping decks with an opponent","Older sets leaving the legal card pool each year","Rotating which player goes first","Changing the format rules mid-season"], correct: 1, explanation: "Every year, the oldest sets in Standard rotate out, keeping the format fresh and preventing old strategies from dominating forever." },
+        { text: "What is the minimum deck size in Standard?", options: ["40","50","60","80"], correct: 2, explanation: "Standard decks must contain at least 60 cards. There is no maximum, though more than 60 is rarely beneficial." },
+        { text: "How many copies of the same card can you run in a Standard deck?", options: ["1","2","4","Unlimited"], correct: 2, explanation: "Up to 4 copies of any card are allowed, except basic lands which you can run as many of as you like." },
+        { text: "What is a sideboard in Standard?", options: ["A second deck you swap with","Up to 15 extra cards for swapping after game 1","A list of banned cards","Cards you discard before the game"], correct: 1, explanation: "A 15-card sideboard lets you swap cards between games in a match to adjust your strategy against the opponent." },
+        { text: "How many life points does each player start with in Standard?", options: ["20","30","40","50"], correct: 0, explanation: "Standard uses the default starting life total of 20, unlike Commander which starts at 40." },
+        { text: "What happens to your deck when a set rotates out of Standard?", options: ["Nothing — it\'s still legal","The cards become banned forever","Cards from that set are no longer Standard legal","The cards are automatically replaced"], correct: 2, explanation: "When a set rotates, its cards are no longer legal in Standard. Players must rebuild or update their decks with newer cards." },
+        { text: "Which of these is NOT a reason Standard is considered beginner-friendly?", options: ["Smaller card pool than older formats","Cards rotate keeping the meta fresh","Decks are always cheap to build","Games are played in sanctioned tournaments"], correct: 2, explanation: "Standard decks often require newly released cards which can be expensive. The format is beginner-friendly in pool size but not always in cost." },
+        { text: "How many games are typically played in a Standard match?", options: ["1","Best of 3","Best of 5","10"], correct: 1, explanation: "Standard matches are best of 3 — first to win 2 games wins the match. The sideboard is used between games 1 and 2, and 2 and 3." },
+        { text: "If a card is banned in Standard, what does that mean?", options: ["You can only run 1 copy","The card is illegal and cannot be used","The card costs more to cast","You must ask permission to play it"], correct: 1, explanation: "Banned cards are completely illegal in the format. Wizards of the Coast bans cards that are too powerful or damaging to the format\'s health." },
+      ],
+      modern: [
+        { text: "From which set does the Modern card pool begin?", options: ["Alpha (1993)","Tempest (1997)","Eighth Edition (2003)","Return to Ravnica (2012)"], correct: 2, explanation: "Modern includes all sets from Eighth Edition (2003) onwards. Cards before this have a different card frame and are not Modern legal." },
+        { text: "Does Modern rotate?", options: ["Yes, every year","Yes, every two years","No, it never rotates","Only on Wizards\'s decision"], correct: 2, explanation: "Modern is a non-rotating format. Cards remain legal forever once they are in the format, unless they are banned." },
+        { text: "What is the minimum deck size in Modern?", options: ["40","50","60","75"], correct: 2, explanation: "Like Standard, Modern requires a minimum of 60 cards." },
+        { text: "How quickly do Modern games typically end?", options: ["Turns 1-2","Turns 3-4","Turns 7-10","Turn 20+"], correct: 1, explanation: "Modern is a fast format. Many competitive decks can win by turns 3-4, making it very different from slower formats like Commander." },
+        { text: "What is the purpose of a sideboard in Modern?", options: ["To store extra lands","To swap cards between games to counter the opponent\'s strategy","To hold cards you haven\'t decided on","To store banned cards"], correct: 1, explanation: "The 15-card sideboard lets you adapt your strategy between games 1 and 2, and 2 and 3 in a match." },
+        { text: "Why might a card be banned in Modern but not in older formats?", options: ["It was too new","It was too expensive to buy","It created unfun or dominant strategies in the Modern environment","It was printed before 2003"], correct: 2, explanation: "Wizards bans cards that warp the format — making it unfun, homogeneous, or allowing wins that ignore normal game mechanics." },
+        { text: "Which of these is a well-known competitive Modern strategy type?", options: ["Control, Aggro, Combo","Only Aggro","Only Control","Big Mana only"], correct: 0, explanation: "Modern features all major strategy archetypes: fast aggro decks, controlling decks, and combo decks that win suddenly." },
+        { text: "Compared to Standard, Modern generally has:", options: ["A smaller card pool","A cheaper entry cost","A larger card pool and faster games","More rotation"], correct: 2, explanation: "Modern\'s card pool spans 20+ years of sets, making it much larger than Standard. This also means games are faster and more powerful." },
+        { text: "What does it mean if a card has the Modern card frame?", options: ["It costs less mana","It was printed in 2003 or later","It is always banned","It can only be used in Modern"], correct: 1, explanation: "The modern card frame was introduced in 2003 with Eighth Edition. Cards with this frame are generally Modern legal (subject to the ban list)." },
+        { text: "In Modern, how many copies of a card can you run in your deck?", options: ["1","2","4","No limit"], correct: 2, explanation: "The same 4-copy rule applies in Modern as in Standard. Basic lands are the only exception." },
+      ],
+      pioneer: [
+        { text: "From which set does the Pioneer card pool begin?", options: ["Eighth Edition (2003)","Return to Ravnica (2012)","Khans of Tarkir (2014)","War of the Spark (2019)"], correct: 1, explanation: "Pioneer includes cards from Return to Ravnica (2012) onwards, filling the gap between Standard and Modern." },
+        { text: "When was Pioneer created as a format?", options: ["2012","2015","2019","2022"], correct: 2, explanation: "Pioneer was created in October 2019 as a non-rotating format for players whose Standard cards had rotated out." },
+        { text: "Does Pioneer rotate?", options: ["Yes, annually","Yes, every two years","No — it never rotates","Only when a new set releases"], correct: 2, explanation: "Pioneer is non-rotating. Cards remain legal unless banned." },
+        { text: "Compared to Modern, Pioneer is generally:", options: ["Faster and more expensive","Slower and more affordable","Identical in speed and cost","More focused on combo decks"], correct: 1, explanation: "Pioneer\'s card pool starts later than Modern\'s, so it lacks some of Modern\'s most powerful cards, making games slightly slower and decks cheaper to build." },
+        { text: "What is the minimum deck size in Pioneer?", options: ["40","50","60","75"], correct: 2, explanation: "Like all 60-card constructed formats, Pioneer requires a minimum of 60 cards." },
+        { text: "Which of these formats has a larger card pool than Pioneer?", options: ["Standard","Modern","Neither — they are the same","Both Standard and Modern"], correct: 1, explanation: "Modern starts from 2003, Pioneer from 2012 — so Modern has a significantly larger card pool." },
+        { text: "Pioneer was created primarily to address which issue?", options: ["Games taking too long","Players losing their Standard decks to rotation","Cards being too expensive","Lack of multiplayer options"], correct: 1, explanation: "Pioneer gives players a competitive home for their rotated Standard cards without requiring the older (and often more expensive) Modern staples." },
+        { text: "How many copies of a card can you run in Pioneer?", options: ["1","2","4","No limit"], correct: 2, explanation: "Up to 4 copies of any non-basic-land card are permitted in Pioneer." },
+        { text: "What is a key reason newer players might prefer Pioneer over Modern?", options: ["The games are slower","The card pool is smaller and cards are cheaper","Pioneer has more powerful cards","Pioneer allows proxy cards"], correct: 1, explanation: "Pioneer\'s newer card pool generally means staple cards are more affordable than their Modern equivalents." },
+        { text: "Pioneer excludes cards from which of these sets?", options: ["Return to Ravnica","Theros","Khans of Tarkir","Innistrad (2011)"], correct: 3, explanation: "Innistrad (2011) predates Pioneer\'s starting point of Return to Ravnica (2012), so it is not Pioneer legal." },
+      ],
+      draft: [
+        { text: "What is Booster Draft?", options: ["A format where you bring a pre-built deck","A format where you build your deck from booster packs during the event","A format where cards are given to you by the store","A way to trade cards before the game"], correct: 1, explanation: "In Booster Draft, players build their decks on the spot by picking cards from booster packs in a rotating fashion." },
+        { text: "How many booster packs does each player open in a Draft?", options: ["1","2","3","4"], correct: 2, explanation: "Each player opens 3 booster packs over the course of the draft, picking one card at a time and passing the rest." },
+        { text: "What is the minimum deck size in Draft?", options: ["30","40","50","60"], correct: 1, explanation: "Draft decks are a minimum of 40 cards — smaller than constructed formats because the card pool is limited." },
+        { text: "How many cards are in a standard booster pack?", options: ["10","12","15","20"], correct: 2, explanation: "A standard booster pack contains 15 cards. Each player drafts from 3 packs, so 45 cards total pass through your hands." },
+        { text: "In a draft, after you pick a card from a pack, what do you do?", options: ["Keep the whole pack","Discard the rest","Pass the remaining cards to the next player","Return them to the store"], correct: 2, explanation: "You pass the remainder of the pack to the next player, who then picks one card and passes again. This continues until all cards are picked." },
+        { text: "How many players are typically in a Draft pod?", options: ["2","4","6","8"], correct: 3, explanation: "A standard Draft pod has 8 players seated in a circle. Packs pass left for the first and third pack, and right for the second." },
+        { text: "What does it mean to \'read the signals\' in Draft?", options: ["Looking at the backs of cards","Noticing which cards aren\'t being picked to understand what colours the player upstream is drafting","Reading the flavour text","Checking the card legality"], correct: 1, explanation: "Signals refer to which cards are being passed to you — if a colour is appearing late in packs, it likely means fewer players are drafting it, suggesting it may be open." },
+        { text: "What is a \'bomb\' in Draft slang?", options: ["A card that explodes on the battlefield","A very powerful card that can win the game on its own","A card that destroys all lands","A card banned in Draft"], correct: 1, explanation: "A bomb is a highly impactful card — usually a rare or mythic rare — that can single-handedly take over a game if unhasAnswered." },
+        { text: "Why is it generally correct to draft 2 colours in a Draft deck?", options: ["The rules require it","Staying in 2 colours makes your mana more consistent and your cards more focused","More colours means more options","Single colour decks are banned in Draft"], correct: 1, explanation: "Draft decks rarely run more than 2 main colours because the limited card pool makes fixing 3+ colours unreliable. Consistent mana is key." },
+        { text: "After drafting, how many lands do you add to your deck?", options: ["None — you draft lands too","As many as you need from a shared land pool","Exactly 20","The set provides them automatically"], correct: 1, explanation: "Basic lands are provided from a shared pool at Draft events. You add as many as you need — typically 17 lands in a 40-card deck." },
+      ],
+      pauper: [
+        { text: "Which rarity of cards is legal in Pauper?", options: ["Uncommon and above","Rare and above","Common only","Mythic Rare only"], correct: 2, explanation: "Pauper only allows cards that have been printed at common rarity at some point — making it one of the most affordable formats." },
+        { text: "What is the minimum deck size in Pauper?", options: ["40","50","60","75"], correct: 2, explanation: "Pauper uses the standard constructed deck size of 60 cards minimum." },
+        { text: "How many copies of a card can you run in Pauper?", options: ["1","2","4","No limit"], correct: 2, explanation: "The standard 4-copy rule applies in Pauper, except for basic lands." },
+        { text: "From which sets can Pauper cards come?", options: ["Only the last 3 years","Only Modern-era sets","The entire history of Magic","Only digital-only sets"], correct: 2, explanation: "Pauper draws from the entire history of Magic — any card ever printed at common rarity is legal (subject to the ban list)." },
+        { text: "Why is Pauper considered a budget-friendly format?", options: ["Cards are given away for free","Only common cards are allowed, which are cheap to acquire","There are no entry fees","Decks only need 20 cards"], correct: 1, explanation: "Common cards are the most widely printed and therefore the cheapest. A full competitive Pauper deck can cost under £20." },
+        { text: "If a card was printed at rare in one set but at common in another, is it legal in Pauper?", options: ["No — it must always be common","Yes — if it has ever been printed at common it is legal","Only in paper, not online","Only if the common printing is the most recent"], correct: 1, explanation: "A card is Pauper legal if it has ever been printed at common rarity in any official set, regardless of its rarity in other printings." },
+        { text: "What is a common strategic archetype in Pauper?", options: ["Five-colour control only","Aggro, control, and combo all exist in Pauper","Only big mana ramp decks","Only creature-based decks"], correct: 1, explanation: "Despite the common-only restriction, Pauper supports a wide range of archetypes including fast aggro, grindy control, and synergistic combo decks." },
+        { text: "Does Pauper have a ban list?", options: ["No — all commons are legal","Yes — some commons have been banned for being too powerful","Only cards from before 2000 are banned","Only digital cards are banned"], correct: 1, explanation: "Yes, Pauper has a ban list. Some commons — particularly older ones — are powerful enough to warp the format and have been banned." },
+        { text: "Compared to Modern, Pauper is generally:", options: ["More expensive to build","The same price","Significantly cheaper","Free to play"], correct: 2, explanation: "Modern staples like fetch lands and certain creatures can cost hundreds of pounds. Pauper\'s common-only rule keeps costs dramatically lower." },
+        { text: "Which of these is a well-known Pauper strategy?", options: ["Mono-Blue Faeries","Five-Colour Dragons","White Weenie Planeswalkers","Colourless Eldrazi"], correct: 0, explanation: "Mono-Blue Faeries is one of Pauper\'s most iconic decks, using cheap evasive creatures and counterspells — all at common rarity." },
+      ],
+    };
+
+    // --- Quiz state variables ---
+    // these track what is happening in the quiz at any point
+    var currentFormat = "general";      // which format is currently selected
+    var formatToSwitchTo = null;          // used when switching format mid-quiz
+    var questionList = ALL_QUESTIONS.general.slice(); // copy of the current question set
+    var questionNumber = 0;                  // which question we are on (0 = first)
+    var score = 0;                     // how many correct answers so far
+    var hasAnswered = false;              // has the current question been hasAnswered yet
+    var quizInProgress = false;           // true once at least one answer has been given
+
+    // grab all the HTML elements I need to update during the quiz
+    var questionCounter = document.getElementById("quiz-progress");
+    var questionText = document.getElementById("quiz-question-text");
+    var answerContainer = document.getElementById("quiz-options");
+    var feedbackBox = document.getElementById("quizFeedback");
+    var nextButton = document.getElementById("quiz-next-btn");
+    var quizPanel = document.getElementById("quiz-active");
+    var resultsPanel = document.getElementById("quiz-results");
+    var scoreDisplay = document.getElementById("results-score");
+    var scoreMessage = document.getElementById("results-message");
+    var restartButton = document.getElementById("quiz-restart-btn");
+    var formatLabel = document.getElementById("quiz-format-badge");
+    var warningPopup = document.getElementById("quiz-confirm-warningPopup");
+    var keepGoingBtn = document.getElementById("confirm-cancel");
+    var yesSwitchBtn = document.getElementById("confirm-switch");
+
+    // update the format label shown above the quiz
+    function setFormatLabel(formatKey) {
+      formatLabel.textContent = FORMAT_META[formatKey].label;
+    }
+
+    // reset everything and start a fresh quiz for the given format
+    function beginQuiz(formatKey) {
+      currentFormat = formatKey;
+      // slice() makes a copy so we don't modify the original array
+      questionList = ALL_QUESTIONS[formatKey].slice();
+      questionNumber = 0;
+      score = 0;
+      hasAnswered = false;
+      quizInProgress = false;
+      // hide results screen and show the active quiz
+      resultsPanel.classList.add("hidden");
+      quizPanel.classList.remove("hidden");
+      setFormatLabel(formatKey);
+      showNextQuestion();
+    }
+
+    // put the current question on screen with its answer options
+    function showNextQuestion() {
+      hasAnswered = false;
+      nextButton.disabled = true;
+      feedbackBox.classList.add("hidden");
+      feedbackBox.textContent = "";
+
+      var q = questionList[questionNumber];
+
+      // update the question counter text e.g. "Question 3 of 10"
+      questionCounter.textContent = "Question " + (questionNumber + 1) + " of " + questionList.length;
+      questionText.textContent = q.text;
+
+      // clear old options then build new radio buttons for each answer
+      answerContainer.innerHTML = "";
+      for (var i = 0; i < q.options.length; i++) {
+        var label = document.createElement("label");
+        label.className = "answerStyle";
+        // I looked up how to create radio inputs dynamically on MDN
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = "quiz-q";
+        input.value = i;
+        var span = document.createElement("span");
+        span.textContent = q.options[i];
+        label.appendChild(input);
+        label.appendChild(span);
+        // store i in a separate variable to avoid closure issues in the loop
+        input.addEventListener("change", (function(index) {
+          return function() { checkAnswer(index); };
+        })(i));
+        answerContainer.appendChild(label);
+      }
+    }
+
+    // called when the user picks an answer
+    function checkAnswer(selectedIndex) {
+      // stop this running twice if somehow triggered again
+      if (hasAnswered) {
+        return;
+      }
+      hasAnswered = true;
+      quizInProgress = true;
+
+      var q = questionList[questionNumber];
+      var isCorrect = selectedIndex === q.correct;
+
+      // add to score if correct
+      if (isCorrect) {
+        score++;
+      }
+
+      // go through all options and colour them green or red
+      var allOptions = document.querySelectorAll("#quiz-options .answerStyle");
+      for (var i = 0; i < allOptions.length; i++) {
+        allOptions[i].querySelector("input").disabled = true;
+        if (i === q.correct) {
+          // always show the correct answer in green
+          allOptions[i].classList.add("correct");
+        } else if (i === selectedIndex && !isCorrect) {
+          // show what they picked in red if it was wrong
+          allOptions[i].classList.add("incorrect");
+        }
+      }
+
+      // show the explanation below the options
+      feedbackBox.classList.remove("hidden", "feedbackCorrect", "feedbackIncorrect");
+      if (isCorrect) {
+        feedbackBox.classList.add("feedbackCorrect");
+        feedbackBox.textContent = "\u2713 Correct! " + q.explanation;
+      } else {
+        feedbackBox.classList.add("feedbackIncorrect");
+        feedbackBox.textContent = "\u2717 Incorrect. " + q.explanation;
+      }
+
+      // enable the next button and update its label
+      nextButton.disabled = false;
+      if (questionNumber + 1 < questionList.length) {
+        nextButton.textContent = "Next question \u2192";
+      } else {
+        nextButton.textContent = "See results";
+      }
+    }
+
+    // show the final score screen
+    function displayFinalScore() {
+      quizPanel.classList.add("hidden");
+      resultsPanel.classList.remove("hidden");
+      quizInProgress = false;
+
+      scoreDisplay.textContent = "You scored " + score + " out of " + questionList.length;
+
+      // work out a percentage to decide which message to show
+      var pct = score / questionList.length;
+      var msg = "";
+      if (pct === 1) {
+        msg = "Perfect score! You really know your " + FORMAT_META[currentFormat].label + ".";
+      } else if (pct >= 0.8) {
+        msg = "Great work! Solid knowledge of " + FORMAT_META[currentFormat].label + ".";
+      } else if (pct >= 0.5) {
+        msg = "Not bad \u2014 head back to the Formats section to brush up.";
+      } else {
+        msg = "Keep at it! Review the " + FORMAT_META[currentFormat].label + " info and try again.";
+      }
+      scoreMessage.textContent = msg;
+    }
+
+    // next button moves to next question or shows results if we are done
+    nextButton.addEventListener("click", function() {
+      questionNumber++;
+      if (questionNumber < questionList.length) {
+        showNextQuestion();
+      } else {
+        displayFinalScore();
+      }
+    });
+
+    restartButton.addEventListener("click", function() {
+      beginQuiz(currentFormat);
+    });
+
+    // --- Formats: switching panel and quiz together ---
+    var formatButtons = document.querySelectorAll(".formatButton");
+    var formatInfoPanels = document.querySelectorAll(".formatDetail");
+
+    function changeFormat(formatKey) {
+      // update the format info panel - hide all then show the right one
+      for (var i = 0; i < formatButtons.length; i++) {
+        formatButtons[i].classList.remove("activeFormat");
+      }
+      for (var i = 0; i < formatInfoPanels.length; i++) {
+        formatInfoPanels[i].classList.add("hidden");
+      }
+      var activeBtn = document.querySelector(".formatButton[data-format='" + formatKey + "']");
+      if (activeBtn) {
+        activeBtn.classList.add("activeFormat");
+      }
+      var panel = document.getElementById("format-" + formatKey);
+      if (panel) {
+        panel.classList.remove("hidden");
+      }
+      // also reset the quiz to this format's questions
+      beginQuiz(formatKey);
+    }
+
+    // attach click listener to each format button
+    for (var i = 0; i < formatButtons.length; i++) {
+      formatButtons[i].addEventListener("click", function() {
+        var targetFormat = this.dataset.format;
+
+        // do nothing if same format is already active
+        if (targetFormat === currentFormat) {
+          return;
+        }
+
+        // if the quiz is in progress warn the user before switching
+        // quizInProgress is true once they have hasAnswered at least one question
+        if (quizInProgress && resultsPanel.classList.contains("hidden")) {
+          formatToSwitchTo = targetFormat;
+          warningPopup.classList.remove("hidden");
+        } else {
+          changeFormat(targetFormat);
+        }
+      });
+    }
+
+    // keep going button on the warning modal
+    keepGoingBtn.addEventListener("click", function() {
+      warningPopup.classList.add("hidden");
+      formatToSwitchTo = null;
+    });
+
+    // yes switch button on the warning modal
+    yesSwitchBtn.addEventListener("click", function() {
+      warningPopup.classList.add("hidden");
+      if (formatToSwitchTo) {
+        changeFormat(formatToSwitchTo);
+        formatToSwitchTo = null;
+      }
+    });
+
+    // clicking the dark background outside the modal also closes it
+    warningPopup.addEventListener("click", function(e) {
+      if (e.target === warningPopup) {
+        warningPopup.classList.add("hidden");
+        formatToSwitchTo = null;
+      }
+    });
+
+    // start the quiz on page load with general questions
+    setFormatLabel("general");
+    showNextQuestion();
+  </script>
+</body>
+</html>
