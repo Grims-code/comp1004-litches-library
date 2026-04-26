@@ -1,4 +1,3 @@
-
 :root{
   --bg: #0f1221;
   --surface: rgba(255,255,255,0.05);
@@ -9,6 +8,7 @@
   --shadow: 0 10px 28px rgba(0,0,0,0.35);
   --radius: 16px;
   --max: 1100px;
+  /* colours used for correct/incorrect on the quiz*/
   --correct: rgba(52,211,153,0.15);
   --correct-border: rgba(52,211,153,0.5);
   --correct-text: #6ee7b7;
@@ -17,16 +17,26 @@
   --incorrect-text: #fca5a5;
 }
 
+
+
 *{ box-sizing: border-box; }
 body{
   margin: 0;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background-color: #0f1221;
   background: var(--bg);
+  color: #eef0ff;
   color: var(--text);
   line-height: 1.5;
 }
 
-a{ color: inherit; }
+/* changes link color */
+a{
+  color: inherit;
+  text-decoration: none;
+}
+
+
 .container{
   width: min(var(--max), 92vw);
   margin: 0 auto;
@@ -34,7 +44,7 @@ a{ color: inherit; }
 
 
 .hidden{ display: none !important; }
-.muted{ color: var(--muted); }
+.muted{ color: #b7bbd9; color: var(--muted); }
 
 
 .skipToContent{
@@ -52,6 +62,7 @@ a{ color: inherit; }
 }
 
 
+
 .header{
   position: sticky;
   top: 0;
@@ -60,6 +71,7 @@ a{ color: inherit; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
+
 .headerInner{
   padding: 14px 0;
   display: flex;
@@ -75,17 +87,21 @@ a{ color: inherit; }
 }
 .brandLogo{ font-size: 26px; }
 .brandTitle{ margin: 0; font-weight: 700; }
-.brandTagline{ margin: 0; font-size: 13px; color: var(--muted); }
+.brandTagline{ margin: 0; font-size: 13px; color: #b7bbd9; color: var(--muted); }
+
 
 .topNav{ display: flex; gap: 8px; flex-wrap: wrap; }
 .navLink{
+ 
   text-decoration: none;
+  color: #b7bbd9;
   color: var(--muted);
   padding: 8px 12px;
   border-radius: 999px;
   border: 1px solid transparent;
   transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
+
 .navLink:hover,
 .navLink:active{
   color: var(--text);
@@ -96,18 +112,28 @@ a{ color: inherit; }
   background: rgba(255,255,255,0.09);
 }
 
+.navLinkActive{
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(255,255,255,0.09);
+}
+
+
 
 .section{
   padding: 22px 0;
   scroll-margin-top: 90px;
 }
+
 .cardPadding{
   background: var(--surface);
-  border: 1px solid var(--border);
+  background-color: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 18px;
 }
+
 
 
 .homeTitle{ margin: 0 0 8px; }
@@ -123,18 +149,23 @@ a{ color: inherit; }
   gap: 14px;
   grid-template-columns: repeat(3, 1fr);
 }
+
 .grid > .cardCentred{
   grid-column: 1 / -1;
 }
 .cardTitle{ margin-top: 0; }
 
 
+
 .buttonCss{
+
   display: inline-block;
   padding: 10px 14px;
   border-radius: 14px;
   border: 1px solid rgba(255,255,255,0.16);
+  background-color: rgba(255,255,255,0.08);
   background: rgba(255,255,255,0.08);
+  color: #eef0ff;
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
@@ -145,13 +176,16 @@ a{ color: inherit; }
 .button:hover {
     background: rgba(255,255,255,0.12);
 }
+
 button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
 }
+
 .buttonOutline{
     background: transparent;
 }
+
 
 
 .learnDiagram{
@@ -174,6 +208,7 @@ button:disabled {
 }
 
 
+
 .learnLayout{
   margin-top: 12px;
   display: grid;
@@ -186,6 +221,7 @@ button:disabled {
   border-radius: 14px;
   padding: 12px;
 }
+
 .topicList{
   margin: 8px 0 0;
   padding: 0;
@@ -194,6 +230,7 @@ button:disabled {
   flex-direction: column;
   gap: 4px;
 }
+
 .topicButton{
   width: 100%;
   text-align: left;
@@ -211,12 +248,14 @@ button:disabled {
   background: var(--surface-2);
   border-color: var(--border);
 }
+
 .topicButton.activeTopic{
   color: var(--text);
   background: rgba(255,255,255,0.09);
   border-color: var(--border);
   font-weight: 600;
 }
+
 .learnContent{
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -226,12 +265,14 @@ button:disabled {
 .learnContent h3{ margin-top: 0; }
 .learnContent ul,
 .learnContent ol{ padding-left: 20px; line-height: 1.8; }
+
 .contentActions{
   margin-top: 16px;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
+
 
 
 .quizHeader{
@@ -242,6 +283,7 @@ button:disabled {
   gap: 10px;
   margin-bottom: 6px;
 }
+
 .quizFormatBadge{
   display: inline-flex;
   align-items: center;
@@ -255,6 +297,7 @@ button:disabled {
   font-weight: 600;
   transition: background 0.2s;
 }
+
 
 
 .confirmButtonQuizzBlur{
@@ -271,6 +314,7 @@ button:disabled {
 .confirmButtonQuizzBlur.hidden {
         display: none !important;
 }
+
 .confirmBox{
   background: #1a1e35;
   border: 1px solid var(--border);
@@ -283,6 +327,7 @@ button:disabled {
 .confirmBox h3{ margin: 0 0 10px; font-size: 1.1rem; }
 
 
+
 .questionBox{
   display: inline-block;
   padding: 6px 10px;
@@ -292,12 +337,14 @@ button:disabled {
   font-size: 13px;
   margin: 0 0 10px;
 }
+
 .quizQ-A{
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px;
   background: var(--surface-2);
 }
+
 .quizQuestion{
   font-weight: 700;
   margin-bottom: 10px;
@@ -306,6 +353,7 @@ button:disabled {
   padding: 0;
   border: none;
 }
+
 .answerStyle{
   display: flex;
   align-items: center;
@@ -323,16 +371,23 @@ button:disabled {
         background: rgba(255,255,255,0.04);
         color: var(--text);
  }
+
 .correct{
   border-color: var(--correct-border) !important;
+  background-color: rgba(52,211,153,0.15) !important;
   background: var(--correct) !important;
+  color: #6ee7b7 !important;
   color: var(--correct-text) !important;
 }
+
 .incorrect{
   border-color: var(--incorrect-border) !important;
+  background-color: rgba(248,113,113,0.15) !important;
   background: var(--incorrect) !important;
+  color: #fca5a5 !important;
   color: var(--incorrect-text) !important;
 }
+
 
 
 .quizFeedback{
@@ -343,23 +398,29 @@ button:disabled {
   font-size: 0.9rem;
   line-height: 1.6;
 }
+
 .feedbackCorrect {
     border-color: var(--correct-border);
+    background-color: rgba(52,211,153,0.15);
     background: var(--correct);
+    color: #6ee7b7;
     color: var(--correct-text);
 }
+
 .feedbackIncorrect{
   border-color: var(--incorrect-border);
+  background-color: rgba(248,113,113,0.15);
   background: var(--incorrect);
+  color: #fca5a5;
   color: var(--incorrect-text);
 }
-
 
 .resultsScore{
   font-size: 1.6rem;
   font-weight: 700;
   margin: 10px 0 6px;
 }
+
 
 
 .formatsGrid{
@@ -369,6 +430,7 @@ button:disabled {
   margin: 16px 0;
   grid-auto-rows: 1fr;
 }
+
 .formatButton{
   display: flex;
   flex-direction: column;
@@ -390,12 +452,14 @@ button:disabled {
   border-color: rgba(255,255,255,0.25);
   color: var(--text);
 }
+
 .formatButton.activeFormat{
   background: rgba(255,255,255,0.1);
   border-color: rgba(255,255,255,0.35);
   color: var(--text);
 }
 .formatName{ font-weight: 600; font-size: 0.95rem; }
+
 .formatTag{
   font-size: 11px;
   padding: 2px 8px;
@@ -403,6 +467,7 @@ button:disabled {
   border: 1px solid var(--border);
   color: var(--muted);
 }
+
 .formatDetail{
   border-top: 1px solid var(--border);
   margin-top: 4px;
@@ -427,11 +492,15 @@ button:disabled {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+
 @keyframes fadeIn{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform: translateY(0); } }
+
 
 @media (max-width: 900px){
   .formatsGrid{ grid-template-columns: repeat(2, 1fr); }
 }
+
 @media (max-width: 500px){
   .formatsGrid{ grid-template-columns: repeat(3, 1fr); }
   .formatName{ font-size: 0.8rem; }
@@ -451,6 +520,7 @@ button:disabled {
   margin-top: 20px;
   padding: 16px 0;
 }
+
 .footerInner{
   display: flex;
   justify-content: space-between;
@@ -459,12 +529,15 @@ button:disabled {
 }
 
 
+
 @media (max-width: 900px){
+
   .grid{ grid-template-columns: repeat(2, 1fr); }
+
   .learnLayout{ grid-template-columns: 1fr; }
 }
 
-  
+
 
 .cardResizer{
   width: 100%;
@@ -474,12 +547,14 @@ button:disabled {
   box-shadow: 0 6px 20px rgba(0,0,0,0.5);
 }
 
+
 .cardGridSingle .cardResizer,
 .cardGridImages .cardResizer{
   height: 252px;
   object-fit: cover;
   object-position: top;
 }
+
 .cardGrid{
   display: grid;
   grid-template-columns: 180px 1fr;
@@ -491,6 +566,7 @@ button:disabled {
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 12px;
 }
+
 .cardGridImages {
     display: flex;
     flex-direction: row;
@@ -516,6 +592,7 @@ button:disabled {
     line-height: 1.8;
     margin: 6px 0 10px;
 }
+
 .cardNote{
   font-size: 0.82rem !important;
   color: var(--muted);
@@ -537,6 +614,7 @@ button:disabled {
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 12px;
 }
+
 .cardGridannotatedWrap {
   position: relative;
   width: 100%;
@@ -546,6 +624,7 @@ button:disabled {
   height: auto;
   object-fit: fill;
 }
+
 .cardAnnotation{
     position: absolute;
     background: rgba(15,18,33,0.92);
@@ -559,12 +638,14 @@ button:disabled {
     pointer-events: none;
     line-height: 1.4;
 }
+
 .AnnotationSub {
     font-weight: 400;
     color: rgba(255,255,255,0.6);
     display: block;
     font-size: 9px;
 }
+
 
 .cardAnnotationTopLeft{
   top: 12px;
@@ -606,6 +687,7 @@ button:disabled {
   background: rgba(255,200,50,0.6);
 }
 
+/* hide annotations on small screens where they won't fit */
 @media(max-width: 700px){
   .cardShowcase,
   .cardShowcaseAnnotated{
@@ -619,7 +701,7 @@ button:disabled {
   .card-annotation{ display: none; }
 }
 
-  
+
 
 .combatLabels{
   display: grid;
@@ -629,6 +711,7 @@ button:disabled {
   margin: 16px 0 8px;
   padding: 0 20px;
 }
+
 .combatExample{
   display: flex;
   flex-direction: row;
@@ -642,6 +725,7 @@ button:disabled {
   border-radius: 12px;
   flex-wrap: wrap;
 }
+
 .combatCard{
   display: flex;
   flex-direction: column;
@@ -656,6 +740,7 @@ button:disabled {
   object-fit: cover;
   object-position: top;
 }
+
 .combatCardLabel{
   font-size: 11px;
   font-weight: 700;
@@ -673,6 +758,7 @@ button:disabled {
   border: 1px solid rgba(239,68,68,0.4);
   color: rgba(252,165,165,0.9);
 }
+
 .combatVS{
   display: flex;
   flex-direction: column;
@@ -688,6 +774,7 @@ button:disabled {
   font-size: 22px;
   color: rgba(255,200,50,0.6);
 }
+
 .combatResult{
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.08);
@@ -695,6 +782,7 @@ button:disabled {
   padding: 14px 16px;
   margin: 0 0 16px;
 }
+
 .combatResultRow{
   display: flex;
   align-items: center;
@@ -724,13 +812,14 @@ button:disabled {
   border: 1px solid rgba(239,68,68,0.35);
   color: rgba(252,165,165,0.9);
 }
+
 @media(max-width:600px){
   .combat-example{ flex-direction: column; align-items: center; }
   .combat-card{ max-width: 100%; width: 100%; }
   .result-outcome{ margin-left: 0; }
 }
 
-  
+
 
 .landGridSection{
   width: 100%;
@@ -747,9 +836,11 @@ button:disabled {
   display: grid;
   gap: 10px;
 }
+
 .landGridBasic{
   grid-template-columns: repeat(5, 1fr);
 }
+
 .landGridNonbasic{
   grid-template-columns: repeat(3, 1fr);
   max-width: 480px;
@@ -772,6 +863,7 @@ button:disabled {
   margin: 0;
   text-align: center;
 }
+
 @media (max-width: 700px){
   .landGridBasic{ grid-template-columns: repeat(3, 1fr); }
   .landGridNonbasic{ grid-template-columns: repeat(2, 1fr); max-width: 100%; }
@@ -808,6 +900,7 @@ button:disabled {
   font-size: 11px !important;
   opacity: 0.6;
 }
+/* arrow between phase boxes */
 .phaseArrow{
   display: flex;
   align-items: center;
@@ -816,13 +909,13 @@ button:disabled {
   font-size: 18px;
   opacity: 0.4;
 }
+/* colour variants for each phase box */
 .phaseBoxGreen{
   background: rgba(52,211,153,0.08);
   border-color: rgba(52,211,153,0.3);
 }
 .phaseBoxGreen .phaseTitle{
     color: rgba(52,211,153,0.9);
-
 }
 .phaseBoxBlue {
     background: rgba(59,130,246,0.08);
@@ -846,6 +939,7 @@ button:disabled {
     color: rgba(216,180,254,0.9);
 }
 
+
 .combatSteps{
   display: flex;
   flex-direction: column;
@@ -863,34 +957,33 @@ button:disabled {
   color: var(--muted);
 }
 .combatStep p:last-child{ margin-bottom: 0; }
+/* colour variants for each combat step */
 .combatStep--blue{
   background: rgba(59,130,246,0.08);
   border-color: rgba(59,130,246,0.3);
 }
 .combatStepBlue .phaseTitle{
-    color: rgba(147,197,253,0.9); 
-
+    color: rgba(147,197,253,0.9);
 }
 .combatStepRed{
   background: rgba(239,68,68,0.08);
   border-color: rgba(239,68,68,0.3);
 }
 .combatStepRed .phaseTitle{
-    color: rgba(252,165,165,0.9); 
-
+    color: rgba(252,165,165,0.9);
 }
 .combatStepYellow{
   background: rgba(234,179,8,0.08);
   border-color: rgba(234,179,8,0.3);
 }
 .combatStepYellow .phaseTitle{
-    color: rgba(253,224,71,0.9); 
-
+    color: rgba(253,224,71,0.9);
 }
 .combatStepNeutral{
   background: rgba(255,255,255,0.03);
   border-color: rgba(255,255,255,0.1);
 }
+/* small downward arrow between steps */
 .combatStepArrow{
   text-align: center;
   color: var(--muted);
@@ -898,10 +991,12 @@ button:disabled {
   opacity: 0.35;
   padding: 2px 0;
 }
+/* on small screens stack phases vertically and rotate arrows */
 @media(max-width:700px){
   .phaseRow{ flex-direction: column; }
   .phaseArrow{ transform: rotate(90deg); justify-content: center; }
 }
+
 
 
 .zonesDiagram{
@@ -916,10 +1011,12 @@ button:disabled {
 .zonesSide{
   padding: 12px;
 }
+
 .zonesSideOpponent{
   background: rgba(248,113,113,0.06);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
+
 .zonesSideYou{
   background: rgba(52,211,153,0.05);
 }
@@ -932,10 +1029,12 @@ button:disabled {
 }
 .zonesSideOpponent .zonesSideLabel{ color: rgba(248,113,113,0.8); }
 .zonesSideYou .zonesSideLabel { color: rgba(52,211,153,0.8);}
+
 .zonesRow{
   display: flex;
   gap: 8px;
 }
+
 .zoneBox{
   flex: 1;
   background: rgba(255,255,255,0.05);
@@ -944,6 +1043,7 @@ button:disabled {
   padding: 14px 8px;
   text-align: center;
 }
+
 .zoneBoxBattlefield{
   flex: 2;
   background: rgba(255,255,255,0.03);
@@ -961,6 +1061,7 @@ button:disabled {
   margin: 0;
   opacity: 0.7;
 }
+/* divider line between opponent and your side */
 .zonesDivider{
   text-align: center;
   font-size: 11px;
@@ -972,6 +1073,7 @@ button:disabled {
   border-bottom: 1px dashed rgba(255,255,255,0.1);
   background: rgba(255,255,255,0.01);
 }
+
 @media(max-width:600px){
   .zonesRow{ flex-wrap: wrap; }
   .zoneBoxBattlefield{ flex: 1 1 100%; }

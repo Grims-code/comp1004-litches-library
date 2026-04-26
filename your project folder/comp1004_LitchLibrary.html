@@ -489,6 +489,7 @@
           <h3 id="results-heading">Quiz complete!</h3>
           <p id="results-score" class="resultsScore"></p>
           <p id="results-message" class="muted"></p>
+          <p id="last-score-display" class="muted"></p>
           <div class="contentActions">
             <button class="buttonCss" id="quiz-restart-btn">Try again</button>
             <a class="buttonCss buttonOutline" href="#formats">Try a different format</a>
@@ -497,7 +498,7 @@
       </div>
 
       
-      <div id="quiz-confirm-warningPopup" class="confirmButtonQuizzBlur hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div id="quiz-confirm-warningPopup" class="confirmButtonQuizzBlur hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title" onclick="closeWarningIfBackground()">
         <div class="confirmBox">
           <h3 id="confirm-title">Switch format?</h3>
           <p class="muted">You are in the middle of a quiz. If you switch format now your progress will be lost.</p>
@@ -638,7 +639,7 @@
   <footer class="header">
     <div class="container footerInner">
       <p class="muted">
-         <span id="year"></span> Litch's Library • Educational fan project • Not affiliated with Wizards of the Coast
+         Litch's Library • Educational fan project • Not affiliated with Wizards of the Coast
       </p>
       <a class="muted" href="#home">Back to top ↑</a>
     </div>
@@ -646,82 +647,68 @@
 
   <script>
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-
+    // --- Nav highlight on click ---
+    // grab all nav links and highlight whichever one was clicked
     var navLinks = document.querySelectorAll(".navLink");
-    var sections = document.querySelectorAll(".section");
 
-    function CurrentNav() {
-      var scrollPos = window.scrollY + 120;
-      var currentId = "";
-
-      // checks each section to see if we have gone past it
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= scrollPos) {
-          currentId = sections[i].id;
-        }
+    function SetActiveNav(clickedLink) {
+      for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].classList.remove("navLinkActive");
       }
-
-      // clear all active highlights first the adds the right one
-      for (var j = 0; j < navLinks.length; j++) {
-        navLinks[j].classList.remove("navLinkActive");
-        if (navLinks[j].getAttribute("href") === "#" + currentId) {
-          navLinks[j].classList.add("navLinkActive");
-        }
-      }
+      clickedLink.classList.add("navLinkActive");
     }
 
-   
-    window.addEventListener("scroll", CurrentNav);
-    CurrentNav();
+    for (var i = 0; i < navLinks.length; i++) {
+      navLinks[i].addEventListener("click", function() {
+        SetActiveNav(this);
+      });
+    }
 
     
     var topicBtns = document.querySelectorAll(".topicButton");
     var topicPanels = document.querySelectorAll(".learnContent");
 
     function switchTopic(topicId) {
-      
+      // hide all topic panels
       for (var i = 0; i < topicPanels.length; i++) {
         topicPanels[i].classList.add("hidden");
       }
 
-      
+      // show the one that matches
       var target = document.getElementById("topic-" + topicId);
       if (target) {
         target.classList.remove("hidden");
       }
 
-      
+      // clear active from all sidebar buttons then highlight the right one
       for (var i = 0; i < topicBtns.length; i++) {
         topicBtns[i].classList.remove("activeTopic");
-      }
-      var clickedBtn = document.querySelector(".topicButton[data-topic='" + topicId + "']");
-      if (clickedBtn) {
-        clickedBtn.classList.add("activeTopic");
+        if (topicBtns[i].getAttribute("data-topic") == topicId) {
+          topicBtns[i].classList.add("activeTopic");
+        }
       }
     }
 
-    // attach click listeners to sidebar buttons
+    // attach click listeners to sidebar topic buttons
     for (var i = 0; i < topicBtns.length; i++) {
       topicBtns[i].addEventListener("click", function() {
-        switchTopic(this.dataset.topic);
+        switchTopic(this.getAttribute("data-topic"));
       });
     }
 
-    // also attach to the next/prev buttons inside each topic panel
-    var navBtns = document.querySelectorAll(".learnContent .buttonCss[data-topic]");
+    // attach click listeners to next/prev buttons inside topic panels
+    var navBtns = document.querySelectorAll(".learnContent .buttonCss");
     for (var i = 0; i < navBtns.length; i++) {
-      navBtns[i].addEventListener("click", function(e) {
-        e.preventDefault();
-        switchTopic(this.dataset.topic);
-        document.getElementById("learn").scrollIntoView({ behavior: "smooth" });
-      });
+      if (navBtns[i].getAttribute("data-topic")) {
+        navBtns[i].addEventListener("click", function() {
+          switchTopic(this.getAttribute("data-topic"));
+        });
+      }
     }
 
  
     // simple lookup so I can get the display name from the format key
-    const FORMAT_META = {
+    var FORMAT_META = {
       general: { label: "General" },
       commander: { label: "Commander" },
       standard: { label: "Standard" },
@@ -731,7 +718,7 @@
       pauper: { label: "Pauper" },
     };
 
-    const ALL_QUESTIONS = {
+    var ALL_QUESTIONS = {
       general: [
         { text: "How many life points does each player start with?", options: ["10","15","20","30"], correct: 2, explanation: "Each player starts with 20 life points. Reducing your opponent to 0 is the most common way to win." },
         { text: "How many cards does each player draw at the start of the game?", options: ["5","6","7","8"], correct: 2, explanation: "Players draw an opening hand of 7 cards. You can mulligan if you dislike your hand." },
@@ -820,13 +807,13 @@
 
     // --- Quiz state variables ---
     // these track what is happening in the quiz at any point
-    var currentFormat = "general";      // which format is currently selected
-    var formatToSwitchTo = null;          // used when switching format mid-quiz
-    var questionList = ALL_QUESTIONS.general.slice(); // copy of the current question set
-    var questionNumber = 0;                  // which question we are on (0 = first)
-    var score = 0;                     // how many correct answers so far
-    var hasAnswered = false;              // has the current question been hasAnswered yet
-    var quizInProgress = false;           // true once at least one answer has been given
+    var currentFormat = "general";
+    var formatToSwitchTo = null;
+    var questionList = [];
+    var questionNumber = 0;
+    var score = 0;
+    var hasAnswered = false;
+    var quizInProgress = false;
 
     // grab all the HTML elements I need to update during the quiz
     var questionCounter = document.getElementById("quiz-progress");
@@ -838,6 +825,7 @@
     var resultsPanel = document.getElementById("quiz-results");
     var scoreDisplay = document.getElementById("results-score");
     var scoreMessage = document.getElementById("results-message");
+    var lastScoreDisplay = document.getElementById("last-score-display");
     var restartButton = document.getElementById("quiz-restart-btn");
     var formatLabel = document.getElementById("quiz-format-badge");
     var warningPopup = document.getElementById("quiz-confirm-warningPopup");
@@ -852,8 +840,11 @@
     // reset everything and start a fresh quiz for the given format
     function beginQuiz(formatKey) {
       currentFormat = formatKey;
-      // slice() makes a copy so we don't modify the original array
-      questionList = ALL_QUESTIONS[formatKey].slice();
+      // copy the questions into questionList using a for loop
+      questionList = [];
+      for (var i = 0; i < ALL_QUESTIONS[formatKey].length; i++) {
+        questionList[i] = ALL_QUESTIONS[formatKey][i];
+      }
       questionNumber = 0;
       score = 0;
       hasAnswered = false;
@@ -878,26 +869,16 @@
       questionCounter.textContent = "Question " + (questionNumber + 1) + " of " + questionList.length;
       questionText.textContent = q.text;
 
-      // clear old options then build new radio buttons for each answer
-      answerContainer.innerHTML = "";
+      // build all answer option labels as an HTML string using a for loop
+      // onclick calls checkAnswer() with the index of that option
+      var optionsHTML = "";
       for (var i = 0; i < q.options.length; i++) {
-        var label = document.createElement("label");
-        label.className = "answerStyle";
-        // I looked up how to create radio inputs dynamically on MDN
-        var input = document.createElement("input");
-        input.type = "radio";
-        input.name = "quiz-q";
-        input.value = i;
-        var span = document.createElement("span");
-        span.textContent = q.options[i];
-        label.appendChild(input);
-        label.appendChild(span);
-        // store i in a separate variable to avoid closure issues in the loop
-        input.addEventListener("change", (function(index) {
-          return function() { checkAnswer(index); };
-        })(i));
-        answerContainer.appendChild(label);
+        optionsHTML += "<label class='answerStyle'>";
+        optionsHTML += "<input type='radio' name='quiz-q' value='" + i + "' onclick='checkAnswer(" + i + ")' />";
+        optionsHTML += "<span>" + q.options[i] + "</span>";
+        optionsHTML += "</label>";
       }
+      answerContainer.innerHTML = optionsHTML;
     }
 
     // called when the user picks an answer
@@ -910,7 +891,7 @@
       quizInProgress = true;
 
       var q = questionList[questionNumber];
-      var isCorrect = selectedIndex === q.correct;
+      var isCorrect = selectedIndex == q.correct;
 
       // add to score if correct
       if (isCorrect) {
@@ -921,10 +902,10 @@
       var allOptions = document.querySelectorAll("#quiz-options .answerStyle");
       for (var i = 0; i < allOptions.length; i++) {
         allOptions[i].querySelector("input").disabled = true;
-        if (i === q.correct) {
+        if (i == q.correct) {
           // always show the correct answer in green
           allOptions[i].classList.add("correct");
-        } else if (i === selectedIndex && !isCorrect) {
+        } else if (i == selectedIndex && !isCorrect) {
           // show what they picked in red if it was wrong
           allOptions[i].classList.add("incorrect");
         }
@@ -934,16 +915,16 @@
       feedbackBox.classList.remove("hidden", "feedbackCorrect", "feedbackIncorrect");
       if (isCorrect) {
         feedbackBox.classList.add("feedbackCorrect");
-        feedbackBox.textContent = "\u2713 Correct! " + q.explanation;
+        feedbackBox.textContent = "Correct! " + q.explanation;
       } else {
         feedbackBox.classList.add("feedbackIncorrect");
-        feedbackBox.textContent = "\u2717 Incorrect. " + q.explanation;
+        feedbackBox.textContent = "Incorrect. " + q.explanation;
       }
 
       // enable the next button and update its label
       nextButton.disabled = false;
       if (questionNumber + 1 < questionList.length) {
-        nextButton.textContent = "Next question \u2192";
+        nextButton.textContent = "Next question";
       } else {
         nextButton.textContent = "See results";
       }
@@ -960,16 +941,31 @@
       // work out a percentage to decide which message to show
       var pct = score / questionList.length;
       var msg = "";
-      if (pct === 1) {
+      if (pct == 1) {
         msg = "Perfect score! You really know your " + FORMAT_META[currentFormat].label + ".";
       } else if (pct >= 0.8) {
         msg = "Great work! Solid knowledge of " + FORMAT_META[currentFormat].label + ".";
       } else if (pct >= 0.5) {
-        msg = "Not bad \u2014 head back to the Formats section to brush up.";
+        msg = "Not bad — head back to the Formats section to brush up.";
       } else {
         msg = "Keep at it! Review the " + FORMAT_META[currentFormat].label + " info and try again.";
       }
       scoreMessage.textContent = msg;
+
+      // build a storage key using the format name so each format saves separately
+      // e.g. "lastScore_commander" or "lastScore_general"
+      var storageKey = "lastScore_" + currentFormat;
+
+      // check if there is a previous score saved for this format and show it
+      var previousScore = localStorage.getItem(storageKey);
+      if (previousScore) {
+        lastScoreDisplay.textContent = "Your previous " + FORMAT_META[currentFormat].label + " score: " + previousScore;
+      } else {
+        lastScoreDisplay.textContent = "No previous score saved for " + FORMAT_META[currentFormat].label + ".";
+      }
+
+      // now save the current score so it shows next time
+      localStorage.setItem(storageKey, score + " out of " + questionList.length);
     }
 
     // next button moves to next question or shows results if we are done
@@ -990,8 +986,8 @@
     var formatButtons = document.querySelectorAll(".formatButton");
     var formatInfoPanels = document.querySelectorAll(".formatDetail");
 
+    // update the format info panel - hide all then show the right one
     function changeFormat(formatKey) {
-      // update the format info panel - hide all then show the right one
       for (var i = 0; i < formatButtons.length; i++) {
         formatButtons[i].classList.remove("activeFormat");
       }
@@ -1013,15 +1009,14 @@
     // attach click listener to each format button
     for (var i = 0; i < formatButtons.length; i++) {
       formatButtons[i].addEventListener("click", function() {
-        var targetFormat = this.dataset.format;
+        var targetFormat = this.getAttribute("data-format");
 
         // do nothing if same format is already active
-        if (targetFormat === currentFormat) {
+        if (targetFormat == currentFormat) {
           return;
         }
 
         // if the quiz is in progress warn the user before switching
-        // quizInProgress is true once they have hasAnswered at least one question
         if (quizInProgress && resultsPanel.classList.contains("hidden")) {
           formatToSwitchTo = targetFormat;
           warningPopup.classList.remove("hidden");
@@ -1046,13 +1041,12 @@
       }
     });
 
-    // clicking the dark background outside the modal also closes it
-    warningPopup.addEventListener("click", function(e) {
-      if (e.target === warningPopup) {
-        warningPopup.classList.add("hidden");
-        formatToSwitchTo = null;
-      }
-    });
+    // clicking the dark background outside the modal closes it
+    // we use a separate function so it can be called from onclick in HTML
+    function closeWarningIfBackground() {
+      warningPopup.classList.add("hidden");
+      formatToSwitchTo = null;
+    }
 
     // start the quiz on page load with general questions
     setFormatLabel("general");
